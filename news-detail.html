@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Detail | WorkBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <style>
+        .article-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            margin-top: -4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .article-header {
+            height: 400px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .article-body p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body style="background-color: var(--bg-color);">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bridge-water"></i>
+                Work<span>Bridge</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="profiles.html">Freelancers</a>
+                <a href="donations.html">Donation</a>
+                <a href="user-profile.html">My Profile</a>
+                <a href="dashboard.html">Login</a>
+            </div>
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <div class="article-header">
+        <div class="container">
+            <button onclick="history.back()" class="back-btn"
+                style="color: white; border-color: white; margin-bottom: 2rem;"><i class="fa-solid fa-arrow-left"></i>
+                Back</button>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">WorkBridge reaches 50,000 Verified Workers!</h1>
+            <span class="news-category" style="position: static; padding: 0.5rem 1.5rem;">Platform Update</span>
+        </div>
+    </div>
+
+    <section class="section" style="padding-bottom: 5rem;">
+        <div class="container">
+            <div class="article-content">
+                <div class="article-meta">
+                    <span><i class="fa-regular fa-calendar"></i> February 27, 2026</span>
+                    <span><i class="fa-regular fa-user"></i> By WorkBridge Team</span>
+                    <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                </div>
+                <div class="article-body">
+                    <p>We are thrilled to share that WorkBridge has officially crossed the milestone of 50,000 verified
+                        workers across Pakistan and beyond! This achievement reflects the trust and hard work of our
+                        amazing community.</p>
+                    <p>Our mission has always been to simplify the way workers find jobs and employers find reliable
+                        talent. With this new scale, we are introducing even better verification processes and faster
+                        interview bookings.</p>
+                    <h2 style="margin: 2rem 0 1rem; color: var(--text-color);">What this means for you?</h2>
+                    <p>For workers, this means more visibility and more diversified job categories. For employers, it
+                        means access to a larger pool of pre-vetted professionals ready to start work immediately.</p>
+                    <p>Stay tuned as we roll out more features this month, including the new "Direct Chat" and "Instant
+                        Proposal" systems that will make hiring 10x faster.</p>
+                </div>
+                <div
+                    style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between;">
+                    <a href="news.html" class="btn" style="border: 1px solid var(--border-color);"><i
+                            class="fa-solid fa-chevron-left"></i> Back to News</a>
+                    <div style="display: flex; gap: 1rem;">
+                        <span style="font-weight: 600; color: var(--text-secondary);">Share:</span>
+                        <a href="#"><i class="fa-brands fa-facebook" style="color: #1877f2; font-size: 1.2rem;"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter" style="color: #1da1f2; font-size: 1.2rem;"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 1.2rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 WorkBridge (KaamLink). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

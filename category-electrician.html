@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricians | WorkBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bridge-water"></i>
+                Work<span>Bridge</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="profiles.html">Freelancers</a>
+                <a href="user-profile.html">My Profile</a>
+                <a href="dashboard.html">Login</a>
+                <button class="theme-toggle" id="themeToggleBtn" title="Change Theme">
+                    <i class="fa-solid fa-palette"></i>
+                </button>
+            </div>
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header (Category Specific) -->
+    <header class="section reveal"
+        style="padding: 4rem 0; text-align: center; background: linear-gradient(-45deg, var(--hero-gradient-1), var(--hero-gradient-2));">
+        <div class="container">
+            <button onclick="history.back()" class="back-btn" style="color: white; border-color: white;"><i
+                    class="fa-solid fa-arrow-left"></i> Back</button>
+            <i class="fa-solid fa-bolt category-icon"
+                style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+            <h1 class="section-title">Verified Electricians</h1>
+            <p class="section-subtitle" style="font-size: 1.25rem;">Hire expert electricians for home and commercial
+                repairs.</p>
+        </div>
+    </header>
+
+    <!-- Profiles Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div>
+                    <h2 class="section-title">Top Rated Electricians</h2>
+                </div>
+            </div>
+
+            <div class="cards-grid reveal">
+                <!-- Profile 1 -->
+                <div class="card">
+                    <div class="card-header-flex">
+                        <img src="https://ui-avatars.com/api/?name=Ali+Khan&background=random" alt="Ali Khan"
+                            class="avatar">
+                        <div>
+                            <h3 class="card-title">Ali Khan</h3>
+                            <div class="card-subtitle">Expert Electrician</div>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star-half-stroke"></i>
+                                <span>(4.8)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Commercial wiring</span> <span class="badge">AC Installation</span>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">Specializing in
+                            residential wiring, fault finding, and AC installation.</p>
+                        <div class="card-subtitle" style="margin-top: 1rem;"><i class="fa-solid fa-location-dot"></i>
+                            Islamabad, PK</div>
+                    </div>
+                    <div class="card-footer" style="display: flex; gap: 0.5rem; flex-direction: column;">
+                        <button class="btn btn-whatsapp" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i>
+                            WhatsApp Me</button>
+                    </div>
+                </div>
+
+                <!-- Profile 2 -->
+                <div class="card">
+                    <div class="card-header-flex">
+                        <img src="https://ui-avatars.com/api/?name=Kamran+Shah&background=random" alt="Kamran Shah"
+                            class="avatar">
+                        <div>
+                            <h3 class="card-title">Kamran Shah</h3>
+                            <div class="card-subtitle">Master Electrician</div>
+                            <div class="rating">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                    class="fa-regular fa-star"></i>
+                                <span>(4.2)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge">Home Repairs</span> <span class="badge">UPS Setup</span>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">UPS installation,
+                            solar panel wiring, and emergency short-circuit repairs.</p>
+                        <div class="card-subtitle" style="margin-top: 1rem;"><i class="fa-solid fa-location-dot"></i>
+                            Lahore, PK</div>
+                    </div>
+                    <div class="card-footer" style="display: flex; gap: 0.5rem; flex-direction: column;">
+                        <button class="btn btn-whatsapp" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i>
+                            WhatsApp Me</button>
+                    </div>
+                </div>
+
+                <!-- Service Listing instead of profile just to show variety -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=400"
+                        alt="Electrician Service" style="width: 100%; height: 200px; object-fit: cover;">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Fixed Price Service</span>
+                        <h3 class="card-title" style="margin-top: 0.5rem;">Complete house electrical wiring check and
+                            repair</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;"><i
+                                class="fa-regular fa-clock"></i> Same Day Service</p>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                            <span style="font-size: 0.8rem; color: var(--text-secondary);">STARTING AT</span>
+                            <span class="price" style="font-size: 1.1rem;">Rs 1,000</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" style="width: 100%;">Hire Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" style="border: 1px solid var(--border-color); padding: 0.75rem 2rem;">Load More
+                    Electricians</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="margin-top: 0;">
+                &copy; 2026 WorkBridge (KaamLink). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/settings-sync.js"></script>
+    <script src="./js/events.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

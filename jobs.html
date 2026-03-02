@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Jobs | WorkBridge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body style="background-color: var(--bg-color);">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bridge-water"></i>
+                Work<span>Bridge</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="profiles.html">Freelancers</a>
+                <a href="user-profile.html">My Profile</a>
+                <a href="dashboard.html">Login</a>
+                <button class="theme-toggle" id="themeToggleBtn" title="Change Theme">
+                    <i class="fa-solid fa-palette"></i>
+                </button>
+            </div>
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Page Header (Category Specific) -->
+    <header class="section reveal"
+        style="padding: 4rem 0; text-align: center; background: linear-gradient(-45deg, var(--hero-gradient-1), var(--hero-gradient-2));">
+        <div class="container">
+            <button onclick="history.back()" class="back-btn" style="color: white; border-color: white;"><i
+                    class="fa-solid fa-arrow-left"></i> Back</button>
+            <h1 class="section-title">Latest Job Listings</h1>
+            <p class="section-subtitle" style="font-size: 1.25rem;">Find daily wage, full-time, and remote work
+                opportunities.</p>
+        </div>
+    </header>
+
+    <!-- Profiles Grid -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Search Bar -->
+            <div class="search-container"
+                style="max-width: 800px; margin: 0 auto 2rem; box-shadow: var(--shadow-sm); padding: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <input type="text" id="job-search-title" class="search-input"
+                    placeholder="Search by job title... (e.g. Mason, Driver)"
+                    style="flex: 1; min-width: 200px; border: 1px solid var(--border-color); padding: 0.75rem 1rem; border-radius: var(--radius-md);"
+                    oninput="searchJobs()">
+                <select id="job-search-location" class="search-input"
+                    style="flex: 1; min-width: 200px; border: 1px solid var(--border-color); padding: 0.75rem 1rem; border-radius: var(--radius-md); background: white;"
+                    onchange="searchJobs()">
+                    <option value="">All Locations (Pakistan)</option>
+                    <option value="karachi">Karachi</option>
+                    <option value="lahore">Lahore</option>
+                    <option value="islamabad">Islamabad</option>
+                    <option value="rawalpindi">Rawalpindi</option>
+                    <option value="peshawar">Peshawar</option>
+                    <option value="quetta">Quetta</option>
+                    <option value="multan">Multan</option>
+                    <option value="faisalabad">Faisalabad</option>
+                    <option value="remote">Remote</option>
+                </select>
+            </div>
+
+            <div class="search-tabs" id="job-filters" style="justify-content: center; margin-bottom: 2rem;">
+                <button class="tab-btn active" onclick="filterJobs('all', this)">All Jobs</button>
+                <button class="tab-btn" onclick="filterJobs('full-time', this)">Full Time</button>
+                <button class="tab-btn" onclick="filterJobs('daily-wage', this)">Daily Wage</button>
+                <button class="tab-btn" onclick="filterJobs('remote', this)">Remote</button>
+            </div>
+
+            <div class="cards-grid reveal">
+                <!-- Job Card 1 -->
+                <div class="card job-card" data-job-type="daily-wage">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Daily Wage</span>
+                        <h3 class="card-title">Experienced Mason Needed</h3>
+                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Lahore, PK</div>
+
+                        <div class="card-meta">
+                            <div class="price">Rs 2000 <span
+                                    style="font-size: 0.875rem; color: var(--text-secondary); font-weight: normal;">/
+                                    day</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Posted 2h ago</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-whatsapp" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i>
+                            Contact Employer</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="card job-card" data-job-type="remote">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Remote / Monthly</span>
+                        <h3 class="card-title">Virtual Assistant (Data Entry)</h3>
+                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Remote</div>
+
+                        <div class="card-meta">
+                            <div class="price">Rs 35k <span
+                                    style="font-size: 0.875rem; color: var(--text-secondary); font-weight: normal;">/
+                                    month</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Posted 5h ago</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" style="width: 100%;">Apply Now</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="card job-card" data-job-type="full-time">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Full Time</span>
+                        <h3 class="card-title">Personal Driver Required</h3>
+                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Karachi, PK</div>
+
+                        <div class="card-meta">
+                            <div class="price">Rs 30k <span
+                                    style="font-size: 0.875rem; color: var(--text-secondary); font-weight: normal;">/
+                                    month</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Posted 1d ago</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-whatsapp" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i>
+                            Contact Employer</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 4 -->
+                <div class="card job-card" data-job-type="full-time">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Contract</span>
+                        <h3 class="card-title">Office Boy / Helper</h3>
+                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Islamabad, PK</div>
+
+                        <div class="card-meta">
+                            <div class="price">Rs 25k <span
+                                    style="font-size: 0.875rem; color: var(--text-secondary); font-weight: normal;">/
+                                    month</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Posted 2d ago</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-whatsapp" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i>
+                            Contact Employer</button>
+                    </div>
+                </div>
+
+                <!-- Job Card 5 -->
+                <div class="card job-card" data-job-type="remote">
+                    <div class="card-body" style="padding-top: 1.5rem;">
+                        <span class="badge">Part Time</span>
+                        <h3 class="card-title">Graphic Designer (Social Media)</h3>
+                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Remote</div>
+
+                        <div class="card-meta">
+                            <div class="price">Rs 20k <span
+                                    style="font-size: 0.875rem; color: var(--text-secondary); font-weight: normal;">/
+                                    month</span></div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary);">Posted 3d ago</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary" style="width: 100%;">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn" style="border: 1px solid var(--border-color); padding: 0.75rem 2rem;">Load More
+                    Jobs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="margin-top: 0;">
+                &copy; 2026 WorkBridge (KaamLink). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/events.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
