@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const events = [
         {
             "id": "ramadan-2026",
-            "active": false,
+            "active": true,
             "type": "ramadan",
             "title": "Ramadan Mubarak 2026",
             "startDate": "2026-02-18",

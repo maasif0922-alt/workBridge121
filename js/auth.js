@@ -3,6 +3,71 @@
  * Handles login, logout, and session simulation
  */
 
+// JWT Decoding Utility for Google Social Auth
+function parseJwt(token) {
+    try {
+        var base64Url = token.split('.')[1];
+        var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function (c) {
+            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+    } catch (e) {
+        return null;
+    }
+}
+
+// Google Auth Callback Handler
+window.handleCredentialResponse = function (response) {
+    const responsePayload = parseJwt(response.credential);
+    console.log("ID: " + responsePayload.sub);
+    console.log('Full Name: ' + responsePayload.name);
+    console.log('Email: ' + responsePayload.email);
+
+    if (responsePayload && responsePayload.email) {
+        // Show loading state in modal (optional, but good UX)
+        const modalSubtitle = document.getElementById('auth-modal-subtitle');
+        if (modalSubtitle) modalSubtitle.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating with Google...';
+
+        setTimeout(() => {
+            const email = responsePayload.email;
+            const name = responsePayload.name;
+            const role = email.toLowerCase().includes('admin') ? 'admin' : 'user';
+
+            // Save mock session
+            localStorage.setItem('workbridge_user', JSON.stringify({
+                name: name,
+                email: email,
+                role: role,
+                loginDate: new Date().toISOString(),
+                method: 'google'
+            }));
+
+            // Initialize earning profile if user
+            if (role === 'user') {
+                const existingProfile = localStorage.getItem('earning_profile');
+                if (!existingProfile) {
+                    localStorage.setItem('earning_profile', JSON.stringify({
+                        points: 0,
+                        earnings: 0,
+                        activeTime: 0,
+                        isTimerRunning: false,
+                        completedTasks: 0,
+                        joinDate: new Date().toISOString()
+                    }));
+                }
+            }
+
+            // Redirect
+            if (role === 'admin') {
+                window.location.href = './dashboard.html';
+            } else {
+                window.location.href = './home.html';
+            }
+        }, 1500);
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form-element');
     const signupForm = document.getElementById('signup-form-element');
@@ -30,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     localStorage.setItem('workbridge_user', JSON.stringify({
                         name: name,
                         email: email,
-                        role: 'user',
+                        role: email.toLowerCase().includes('admin') ? 'admin' : 'user',
                         earning_plan: selectedPlan || "Free Visitor Plan",
                         loginDate: new Date().toISOString()
                     }));
@@ -48,7 +113,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
 
                     setTimeout(() => {
-                        window.location.href = './earning-dashboard.html';
+                        if (email.toLowerCase().includes('admin')) {
+                            window.location.href = './dashboard.html';
+                        } else {
+                            window.location.href = './home.html';
+                        }
                         localStorage.removeItem('selected_earning_plan');
                     }, 1000);
                 } else {
@@ -89,16 +158,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const selectedPlan = localStorage.getItem('selected_earning_plan');
 
                     // Save mock session
+                    const role = email.toLowerCase().includes('admin') ? 'admin' : 'user';
                     localStorage.setItem('workbridge_user', JSON.stringify({
                         name: email.split('@')[0],
                         email: email,
-                        role: 'user', // Set as user, normally admin is for dashboard
+                        role: role,
                         earning_plan: selectedPlan || null, // Store selected earning plan
                         loginDate: new Date().toISOString()
                     }));
 
                     // We will initialize the earning profile if they selected a plan
-                    if (selectedPlan) {
+                    if (selectedPlan || role === 'user') {
                         const existingProfile = localStorage.getItem('earning_profile');
                         if (!existingProfile) {
                             localStorage.setItem('earning_profile', JSON.stringify({
@@ -114,17 +184,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     // Redirect to appropriate dashboard
                     setTimeout(() => {
-                        if (selectedPlan) {
-                            window.location.href = './earning-dashboard.html';
-                            // Clear it so normal logins don't loop here unnecessarily next time unless reregistering
-                            localStorage.removeItem('selected_earning_plan');
+                        if (email.toLowerCase().includes('admin')) {
+                            window.location.href = './dashboard.html';
                         } else {
-                            if (email.includes('admin')) {
-                                window.location.href = './dashboard.html';
-                            } else {
-                                window.location.href = './user-profile.html';
-                            }
+                            window.location.href = './home.html';
                         }
+                        localStorage.removeItem('selected_earning_plan');
                     }, 1000);
                 } else {
                     // Error
@@ -169,19 +234,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (tab === 'login') {
             loginForm.style.display = 'block';
             signupForm.style.display = 'none';
-            loginBtn.style.borderBottom = '2px solid var(--primary-color)';
-            loginBtn.style.color = 'var(--primary-color)';
-            signupBtn.style.borderBottom = '2px solid transparent';
-            signupBtn.style.color = 'var(--text-secondary)';
+            if (loginBtn) {
+                loginBtn.style.borderBottom = '2px solid var(--primary-color)';
+                loginBtn.style.color = 'var(--primary-color)';
+            }
+            if (signupBtn) {
+                signupBtn.style.borderBottom = '2px solid transparent';
+                signupBtn.style.color = 'var(--text-secondary)';
+            }
             if (modalTitle) modalTitle.textContent = 'Welcome Back';
             if (modalSubtitle) modalSubtitle.textContent = 'Sign in to access your dashboard.';
         } else {
             loginForm.style.display = 'none';
             signupForm.style.display = 'block';
-            signupBtn.style.borderBottom = '2px solid var(--primary-color)';
-            signupBtn.style.color = 'var(--primary-color)';
-            loginBtn.style.borderBottom = '2px solid transparent';
-            loginBtn.style.color = 'var(--text-secondary)';
+            if (signupBtn) {
+                signupBtn.style.borderBottom = '2px solid var(--primary-color)';
+                signupBtn.style.color = 'var(--primary-color)';
+            }
+            if (loginBtn) {
+                loginBtn.style.borderBottom = '2px solid transparent';
+                loginBtn.style.color = 'var(--text-secondary)';
+            }
             if (modalTitle) modalTitle.textContent = 'Join WorkBridge';
             if (modalSubtitle) modalSubtitle.textContent = 'Create a new account to start earning.';
         }

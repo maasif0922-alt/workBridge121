@@ -1,25 +1,46 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const charityGrid = document.querySelector('.charity-grid');
-    if (!charityGrid) return;
+    const mainGrid = document.getElementById('dynamic-charity-grid');
+    const homeGrid = document.getElementById('home-donation-grid');
 
-    // Load Causes from LocalStorage (Preview) or Data File
-    let currentCauses = [];
-    const savedCauses = localStorage.getItem('workbridge_donation_causes');
+    if (!mainGrid && !homeGrid) return;
 
-    if (savedCauses) {
-        currentCauses = JSON.parse(savedCauses);
-    } else if (window.donationCausesData) {
-        currentCauses = window.donationCausesData;
+    function initDonations() {
+        // Load Causes from LocalStorage (Preview) or Data File
+        let currentCauses = [];
+        const savedCauses = localStorage.getItem('workbridge_donation_causes');
+
+        if (savedCauses) {
+            currentCauses = JSON.parse(savedCauses);
+        } else if (window.donationCausesData) {
+            currentCauses = window.donationCausesData;
+        }
+
+        if (currentCauses.length > 0) {
+            if (mainGrid) {
+                renderCauses(mainGrid, currentCauses, false);
+            }
+            if (homeGrid) {
+                // Only show 3 items on homepage
+                renderCauses(homeGrid, currentCauses.slice(0, 3), true);
+            }
+        } else if (window.donationCausesData === undefined) {
+            // If data file hasn't loaded yet, try again in 500ms
+            setTimeout(initDonations, 500);
+        }
     }
 
-    if (currentCauses.length > 0) {
-        renderCauses(charityGrid, currentCauses);
-    }
+    initDonations();
 
-    function renderCauses(container, causes) {
+    function renderCauses(container, causes, isHomepage) {
         container.innerHTML = causes.map(item => {
             const fundedPercent = Math.min(Math.round((item.raised / item.goal) * 100), 100);
             const badgeStyle = getBadgeStyle(item.category);
+            const causeTitle = item.title.replace(/'/g, "\\'");
+
+            // Button logic: On home page link to donations.html with cause, otherwise open modal directly
+            const donateAction = isHomepage
+                ? `window.location.href='donations.html?cause=${encodeURIComponent(item.title)}'`
+                : `openDonationModal('${causeTitle}')`;
 
             return `
                 <article class="charity-card reveal">
@@ -41,10 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             </div>
                         </div>
                         <div style="display: flex; gap: 0.8rem;">
-                            <button class="btn-donate" onclick="openDonationModal('${item.title.replace(/'/g, "\\'")}')"
+                            <button class="btn-donate" onclick="${donateAction}"
                                 style="flex: 1;">Donate Now</button>
                             <button class="btn-share"
-                                onclick="shareContent('Charity: ${item.title.replace(/'/g, "\\'")}', 'Help WorkBridge Foundation support this cause.', window.location.href)"
+                                onclick="shareContent('Charity: ${causeTitle}', 'Help WorkBridge Foundation support this cause.', window.location.origin + '/donations.html?cause=' + encodeURIComponent('${item.title}'))"
                                 title="Share Cause">
                                 <i class="fa-solid fa-share-nodes"></i>
                             </button>

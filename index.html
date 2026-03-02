@@ -4,1093 +4,854 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WorkBridge | Global Talent Marketplace - Jobs & Freelance Services</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>WorkBridge | Find Talent, Get Jobs & Earn Daily</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./css/styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="./js/auth-guard.js"></script>
     <style>
-        .floating-support {
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --secondary-gradient: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .landing-nav {
             position: fixed;
-            bottom: 6rem;
-            left: 2rem;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.25rem 0;
             z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
         }
 
-        .support-btn {
-            width: 60px;
-            height: 60px;
-            background: #25d366;
-            color: white;
-            border-radius: 50%;
+        .landing-nav.scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .landing-nav .container {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .landing-hero {
             position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: #020617;
+            color: white;
+            padding: 120px 0 80px;
+            overflow: hidden;
         }
 
-        .support-btn::after {
-            content: '';
+        .hero-shapes {
             position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            border: 2px solid #25d366;
-            animation: pulse-green 2s infinite;
+            z-index: 1;
         }
 
-        .support-label {
-            background: var(--surface-color);
-            padding: 0.5rem 1rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            transform: translateX(-10px);
-            opacity: 0;
-            visibility: hidden;
+        .shape-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: float 20s infinite alternate linear;
         }
 
-        .floating-support:hover .support-label {
-            transform: translateX(0);
-            opacity: 1;
-            visibility: visible;
+        .shape-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, transparent 70%);
+            filter: blur(100px);
+            animation: float 25s infinite alternate-reverse linear;
         }
 
-        @keyframes pulse-green {
+        @keyframes float {
             0% {
-                transform: scale(1);
-                opacity: 1;
+                transform: translate(0, 0);
             }
 
             100% {
-                transform: scale(1.6);
-                opacity: 0;
+                transform: translate(100px, 50px);
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #dynamic-text {
+            color: #60a5fa;
+            border-right: 2px solid #60a5fa;
+            padding-right: 5px;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .search-container-premium {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 1.5rem;
+            max-width: 650px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            gap: 12px;
+            color: #64748b;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+            background: transparent;
+        }
+
+        .btn-search-premium {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-search-premium:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .popular-tags {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .popular-tags span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .popular-tags a {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            padding: 4px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .popular-tags a:hover {
+            background: white;
+            color: #020617;
+            border-color: white;
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .social-proof {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .proof-text {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .proof-icons {
+            display: flex;
+            gap: 2rem;
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .visual-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* Pathways */
+        .pathways-section {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .pathway-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .pathway-card {
+            padding: 3.5rem;
+            border-radius: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+
+        .pathway-card.freelancer {
+            background: var(--primary-gradient);
+        }
+
+        .pathway-card.client {
+            background: #0f172a;
+        }
+
+        .pathway-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .pathway-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pathway-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .pathway-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .pathway-list li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.9;
+        }
+
+        .pathway-list li i {
+            color: #60a5fa;
+        }
+
+        /* Mobie Nav */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-ctas {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .stats-grid,
+            .pathway-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="landing-page">
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
+    <nav class="landing-nav" id="mainNav">
+        <div class="container">
+            <a href="index.html" class="logo" style="color: var(--primary-color);">
                 <i class="fa-solid fa-bridge-water"></i>
                 Work<span>Bridge</span>
             </a>
-            <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
-                <a href="services.html">Services</a>
-                <a href="profiles.html">Freelancers</a>
-                <a href="news.html">News</a>
-                <a href="donations.html?cause=General%20Donation">Donation</a>
-                <a href="user-profile.html">My Profile</a>
-                <a href="javascript:void(0)" onclick="openLoginModal()">Login</a>
-                <button class="theme-toggle" id="themeToggleBtn" title="Change Theme">
-                    <i class="fa-solid fa-palette"></i>
-                </button>
+            <div class="nav-links" style="align-items: center; display: flex; gap: 2rem;">
+                <a href="#about" style="color: inherit; font-weight: 600;">How it Works</a>
+                <a href="#pathways" style="color: inherit; font-weight: 600;">Become a Freelancer</a>
+                <a href="javascript:void(0)" onclick="openLoginModal()" style="color: inherit; font-weight: 600;">Sign
+                    In</a>
+                <button onclick="openLoginModal(); switchAuthTab('signup')" class="btn btn-primary"
+                    style="padding: 0.6rem 1.5rem; border-radius: 10px; font-weight: 700;">Join</button>
             </div>
-            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
         </div>
     </nav>
 
-    <!-- Donation Ticker (Top) -->
-    <div class="donation-ticker">
-        <div class="ticker-label">
-            <a href="donations.html?cause=General%20Donation"
-                style="text-decoration: none; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-heart heart-pulse"></i> SUPPORT
-            </a>
-            <div class="ai-badge-ticker" id="ai-donation-status" title="Content managed by AI">
-                <i class="fa-solid fa-robot"></i> AI
-            </div>
-        </div>
-        <div class="ticker-wrapper" id="donation-ticker-wrapper" style="animation-duration: 80s;">
-            <a href="donations.html?cause=General%20Donation" class="ticker-item">
-                <i class="fa-solid fa-mosque"></i> Jannat mein apna ghar banayein - Aaj hi kisi mustahiq mazdoor ki
-                madad karein.
-            </a>
-            <a href="donations.html?cause=General%20Donation" class="ticker-item">
-                <i class="fa-solid fa-hand-holding-dollar"></i> Your $1 donation can solve someone's major life
-                struggle. Give Sadaqah today!
-            </a>
-            <a href="donations.html?cause=General%20Donation" class="ticker-item">
-                <i class="fa-solid fa-children"></i> Apne pyaaro ke naam ka sadaqa dein aur kisi bache ki taleem ka
-                zariya banain.
-            </a>
-            <a href="donations.html?cause=General%20Donation" class="ticker-item">
-                <i class="fa-solid fa-circle-check"></i> 100% Transparent - Har rupaiya zaroorat-mand tak pahuchega.
-                Click to help!
-            </a>
-            <a href="donations.html?cause=General%20Donation" class="ticker-item">
-                <i class="fa-solid fa-moon"></i> Help a worker's family today and earn rewards for Hereafter.
-            </a>
-        </div>
-    </div>
-
-    <!-- News Ticker (Below) -->
-    <div class="news-ticker" style="border-top: 1px solid var(--border-color);">
-        <div class="ticker-label">
-            <span>LATEST</span>
-            <div class="ai-badge-ticker" id="ai-news-status" title="Content managed by AI">
-                <i class="fa-solid fa-robot"></i> AI
-            </div>
-        </div>
-        <div class="ticker-wrapper" id="news-ticker-wrapper" style="animation-duration: 70s;">
-            <a href="news-detail.html" class="ticker-item"><i class="fa-solid fa-briefcase"></i> 5 New Job Openings in
-                Lahore for Data Entry Operators</a>
-            <a href="news-detail.html" class="ticker-item"><i class="fa-solid fa-star"></i> Pro Tip: Complete your
-                profile to get 2x more visibility!</a>
-            <a href="news-detail.html" class="ticker-item"><i class="fa-solid fa-hand-holding-hand"></i> New Service
-                Category: Home Maintenance now available in Islamabad</a>
-            <a href="news-detail.html" class="ticker-item"><i class="fa-solid fa-bell"></i> Join our WorkBridge
-                Community for daily updates and tips</a>
-            <a href="news-detail.html" class="ticker-item"><i class="fa-solid fa-bolt"></i> Fast Hire: Urgent Plumber
-                needed in Karachi - Check Jobs Page</a>
-        </div>
-    </div>
-
     <!-- Hero Section -->
-    <section class="hero">
-        <!-- Background Slider for Watermark -->
-        <div class="hero-bg-slider" id="bgSlider">
-            <img src="./images/hero-1.png" class="bg-slide active" alt="Office Background">
-            <img src="./images/hero-2.png" class="bg-slide" alt="Tech Work Background">
-            <img src="./images/hero-3.png" class="bg-slide" alt="Coworking Space">
+    <header class="landing-hero">
+        <div class="hero-shapes">
+            <div class="shape-1"></div>
+            <div class="shape-2"></div>
         </div>
 
-        <div class="container" style="position: relative; z-index: 5;">
-            <!-- Advertisement Box (Moved to Top) -->
-            <div class="hero-ad-box" id="hero-ad-link" onclick="window.open('#', '_blank')"
-                style="margin-left: 0; margin-right: auto;">
-                <span class="ad-badge">Free Promotion</span>
-                <div class="ad-icon-wrapper">
-                    <i class="fa-solid fa-bullhorn" id="hero-ad-icon"></i>
-                </div>
-                <div class="ad-content">
-                    <h4 id="hero-ad-title">Promote Your Business Here</h4>
-                    <p id="hero-ad-text">Reach thousands of daily visitors with a premium sponsored placement. Click to
-                        learn
-                        more!</p>
-                </div>
-            </div>
-
+        <div class="container">
             <div class="hero-grid">
                 <div class="hero-content">
-                    <h1 class="hero-title-compact">Find Global Talent & Jobs</h1>
-                    <p class="hero-subtitle-compact">Connect with exceptional professionals or discover your next career
-                        move instantly.</p>
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-sparkles" style="color: #60a5fa;"></i>
+                        Next-Gen Employment & Earning Platform
+                    </div>
+                    <h1 class="hero-title">Scale your professional <span id="dynamic-text">success</span></h1>
+                    <p class="hero-desc">Connecting skilled professionals with top-tier opportunities. Post jobs, find
+                        skilled talent, or join our unique earning plans to start making money today.</p>
 
-                    <div class="search-container compact-search-wizard" id="search-wizard">
-                        <div class="wizard-tabs">
-                            <button class="tab-btn active" onclick="switchWizardTab('jobs')">Jobs</button>
-                            <button class="tab-btn" onclick="switchWizardTab('services')">Services</button>
+                    <div class="search-container-premium">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search for any service..." id="hero-search-input">
                         </div>
-
-                        <!-- Step 1: Category -->
-                        <div class="wizard-step active" id="wizard-step-1">
-                            <label><i class="fa-solid fa-briefcase"></i> Select Category</label>
-                            <div class="wizard-input-group">
-                                <select id="home-search-category" class="search-input">
-                                    <option value="">All Categories</option>
-                                    <!-- Options populated by app.js -->
-                                </select>
-                                <button class="btn btn-primary" type="button" onclick="nextWizardStep(2)">Next <i
-                                        class="fa-solid fa-arrow-right"></i></button>
-                            </div>
-                        </div>
-
-                        <!-- Step 2: Location -->
-                        <div class="wizard-step" id="wizard-step-2" style="display: none;">
-                            <label><i class="fa-solid fa-location-dot"></i> Choose Location</label>
-                            <div class="wizard-input-group">
-                                <select id="home-search-country" class="search-input" onchange="updateCities()">
-                                    <option value="pakistan">Pakistan</option>
-                                    <option value="india">India</option>
-                                    <option value="uae">UAE</option>
-                                    <option value="saudi">Saudi Arabia</option>
-                                    <option value="uk">United Kingdom</option>
-                                    <option value="usa">USA</option>
-                                </select>
-                                <select id="home-search-location" class="search-input">
-                                    <option value="">All Cities</option>
-                                </select>
-                            </div>
-                            <div class="wizard-actions">
-                                <button class="btn btn-secondary" type="button" onclick="nextWizardStep(1)"><i
-                                        class="fa-solid fa-arrow-left"></i></button>
-                                <button class="btn btn-primary" type="button" onclick="nextWizardStep(3)"
-                                    style="flex: 1;">Next <i class="fa-solid fa-arrow-right"></i></button>
-                            </div>
-                        </div>
-
-                        <!-- Step 3: Keywords & Submit -->
-                        <div class="wizard-step" id="wizard-step-3" style="display: none;">
-                            <label><i class="fa-solid fa-magnifying-glass"></i> Keywords (Optional)</label>
-                            <div class="wizard-input-group">
-                                <input type="text" id="home-search-input" class="search-input"
-                                    placeholder="e.g. Electrician, Data Entry...">
-                            </div>
-                            <div class="wizard-actions">
-                                <button class="btn btn-secondary" type="button" onclick="nextWizardStep(2)"><i
-                                        class="fa-solid fa-arrow-left"></i></button>
-                                <button class="btn btn-primary" type="button" onclick="submitWizardSearch()"
-                                    style="flex: 1;"><i class="fa-solid fa-search"></i> Search Now</button>
-                            </div>
-                        </div>
-
-                        <div class="wizard-progress">
-                            <span class="progress-dot active" id="dot-1"></span>
-                            <span class="progress-dot" id="dot-2"></span>
-                            <span class="progress-dot" id="dot-3"></span>
-                        </div>
+                        <button class="btn-search-premium" onclick="openLoginModal()">Search</button>
                     </div>
 
-                    <!-- Video Advertisement Box (Always Visible) -->
-                    <div class="home-video-ad-section" id="home-video-ad-section">
-                        <div class="video-ad-header">
-                            <h3 id="video-ad-title"><i class="fa-solid fa-star"></i> Featured Promotion</h3>
-                        </div>
-                        <p class="video-ad-description" id="video-ad-desc">
-                            Promote your business here to reach thousands of daily visitors. Contact us for paid
-                            sponsorship!
-                        </p>
-                        <div id="video-ad-container">
-                            <!-- Video/Iframe or Placeholder injected by settings-sync.js -->
-                            <div class="video-placeholder-content">
-                                <i class="fa-solid fa-bullhorn"></i>
-                                <p>Your Ad Video Here</p>
-                                <small>Click below to learn more</small>
-                            </div>
-                        </div>
-                        <div class="video-ad-footer">
-                            <a href="https://wa.me/923012233445?text=I%20want%20to%20buy%20a%20video%20ad%20on%20WorkBridge"
-                                target="_blank" class="btn-ad-click" id="video-ad-promo-btn">
-                                Promote Here <i class="fa-solid fa-external-link"></i>
-                            </a>
+                    <div class="popular-tags">
+                        <span>Popular:</span>
+                        <a href="javascript:void(0)" onclick="openLoginModal()">Website Design</a>
+                        <a href="javascript:void(0)" onclick="openLoginModal()">WordPress</a>
+                        <a href="javascript:void(0)" onclick="openLoginModal()">Logo Design</a>
+                        <a href="javascript:void(0)" onclick="openLoginModal()">AI Services</a>
+                    </div>
+
+                    <div class="social-proof">
+                        <div class="proof-text">Trusted by thousands in</div>
+                        <div class="proof-icons">
+                            <span style="font-size: 1.2rem; font-weight: 700; color: white;"><i
+                                    class="fa-solid fa-city"></i> Islamabad</span>
+                            <span style="font-size: 1.2rem; font-weight: 700; color: white;"><i
+                                    class="fa-solid fa-landmark"></i> Lahore</span>
+                            <span style="font-size: 1.2rem; font-weight: 700; color: white;"><i
+                                    class="fa-solid fa-ship"></i> Karachi</span>
+                            <span style="font-size: 1.2rem; font-weight: 700; color: white;"><i
+                                    class="fa-solid fa-earth-asia"></i> Global</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="hero-right-column">
-                    <!-- The Event Notice Section will load exactly here now -->
-                    <div id="event-widget-container-hero"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Latest Jobs & Sidebar Event Layout -->
-    <section class="section reveal">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Latest Job Listings</h2>
-                    <p class="section-subtitle">Find daily work and remote jobs</p>
-                </div>
-                <a href="jobs.html" class="btn-view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <div class="home-main-layout">
-                <!-- Left Content: Latest Jobs -->
-                <div class="main-column">
-
-                    <div class="cards-grid grid-4">
-                        <!-- Job Card 1 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-hard-hat"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Experienced Mason</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Lahore, PK
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-wage"><i class="fa-solid fa-coins"></i> Daily Wage</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 2000 <span>/ day</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 2h ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 2 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-user-tie"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Virtual Assistant</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Online</div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-remote"><i class="fa-solid fa-house-laptop"></i> Remote</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 35k <span>/ mo</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 5h ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-primary" style="width: 100%;">View Details</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 3 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-faucet-drip"></i></div>
-                                    <div>
-                                        <h3 class="card-title">AC Technician</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Karachi, PK
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-wage"><i class="fa-solid fa-coins"></i> Daily Wage</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 1500 <span>/ visit</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 8h ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 4 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-car"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Personal Driver</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Karachi, PK
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-full"><i class="fa-solid fa-briefcase"></i> Full Time</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 30k <span>/ mo</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 1d ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 5 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-people-carry-box"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Office Boy / Helper</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Islamabad
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-full"><i class="fa-solid fa-briefcase"></i> Full Time</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 25k <span>/ mo</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 2d ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 6 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-palette"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Graphic Designer</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Online</div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-part"><i class="fa-solid fa-clock-rotate-left"></i> Part
-                                    Time</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 20k <span>/ mo</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 3d ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-primary" style="width: 100%;">Apply Now</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 7 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-bolt"></i></div>
-                                    <div>
-                                        <h3 class="card-title">Expert Electrician</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Rawalpindi
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-wage"><i class="fa-solid fa-coins"></i> Daily Wage</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 1800 <span>/ visit</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 4d ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-
-                        <!-- Job Card 8 -->
-                        <div class="card">
-                            <div class="card-body" style="padding: 1.25rem;">
-                                <div class="job-card-header">
-                                    <div class="job-icon"><i class="fa-solid fa-utensils"></i></div>
-                                    <div>
-                                        <h3 class="card-title">House Cook / Chef</h3>
-                                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Faisalabad
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="badge badge-full"><i class="fa-solid fa-briefcase"></i> Full Time</span>
-                                <div class="card-meta">
-                                    <div class="price">Rs 40k <span>/ mo</span></div>
-                                    <div class="time-ago"><i class="fa-regular fa-clock"></i> 5d ago</div>
-                                </div>
-                            </div>
-                            <div class="card-footer">
-                                <button class="btn btn-whatsapp" style="width: 100%;"><i
-                                        class="fa-brands fa-whatsapp"></i> Contact</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Sidebar: Event Widget -->
-                <div class="sidebar-column">
-                    <div id="event-widget-container"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Freelancers -->
-    <section class="section reveal" style="background-color: var(--bg-color);">
-        <div class="container">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Featured Freelancers</h2>
-                    <p class="section-subtitle">Hire top-rated professionals for your tasks</p>
-                </div>
-                <a href="profiles.html" class="btn-view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <div class="cards-grid grid-4">
-                <!-- Freelancer 1 -->
-                <div class="card">
-                    <div class="card-header-flex">
-                        <img src="https://ui-avatars.com/api/?name=Ali+Khan&background=random" alt="Ali Khan"
-                            class="avatar">
-                        <div>
-                            <h3 class="card-title">Ali Khan</h3>
-                            <div class="card-subtitle">Expert Electrician</div>
-                            <div class="rating">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star-half-stroke"></i>
-                                <span>(4.8 • 120 reviews)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">10+ years
-                            experience in domestic and commercial electrical repairs, wiring, and maintenance.</p>
-                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Islamabad, PK</div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="profile-ali.html" class="btn" style="border: 1px solid var(--border-color);">View
-                            Profile</a>
-                        <button class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat</button>
-                    </div>
-                </div>
-
-                <!-- Freelancer 2 -->
-                <div class="card">
-                    <div class="card-header-flex">
-                        <img src="https://ui-avatars.com/api/?name=Sara+Ahmed&background=random" alt="Sara Ahmed"
-                            class="avatar">
-                        <div>
-                            <h3 class="card-title">Sara Ahmed</h3>
-                            <div class="card-subtitle">Graphic Designer</div>
-                            <div class="rating">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star"></i>
-                                <span>(5.0 • 85 reviews)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">I create
-                            stunning logos, social media posts, and banners. Fast delivery guaranteed.</p>
-                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Remote</div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="profile-sara.html" class="btn" style="border: 1px solid var(--border-color);">View
-                            Profile</a>
-                        <div style="display: flex; gap: 0.5rem; flex: 1; justify-content: flex-end;">
-                            <button class="btn btn-whatsapp" style="flex: 1;"><i class="fa-brands fa-whatsapp"></i>
-                                Chat</button>
-                            <button class="btn-share"
-                                onclick="shareContent('Sara Ahmed - Graphic Designer', 'Check out this expert freelancer on WorkBridge!', window.location.href)"
-                                title="Share Profile">
-                                <i class="fa-solid fa-share-nodes"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Freelancer 3 -->
-                <div class="card">
-                    <div class="card-header-flex">
-                        <img src="https://ui-avatars.com/api/?name=Usman+Tariq&background=random" alt="Usman Tariq"
-                            class="avatar">
-                        <div>
-                            <h3 class="card-title">Usman Tariq</h3>
-                            <div class="card-subtitle">Video Editor</div>
-                            <div class="rating">
-                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                                    class="fa-regular fa-star"></i>
-                                <span>(4.2 • 42 reviews)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">YouTube
-                            video
-                            editing, reels, and short form content creator relying on Premiere Pro.</p>
-                        <div class="card-subtitle"><i class="fa-solid fa-location-dot"></i> Lahore, PK</div>
-                    </div>
-                    <div class="card-footer">
-                        <a href="profiles.html" class="btn" style="border: 1px solid var(--border-color);">View
-                            Profile</a>
-                        <button class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Earning & Promotion Plans Section -->
-    <section id="earning-plans" class="section bg-light reveal">
-        <div class="container">
-            <div class="section-header" style="text-align: center; display: block; margin-bottom: 4rem;">
-                <h2 class="section-title">Earning & Promotion Plans</h2>
-                <p class="section-subtitle">Earn money daily with our flexible task-based plans.</p>
-            </div>
-
-            <div class="investment-grid">
-                <!-- Plan 1: Free Visitor -->
-                <div class="invest-card">
-                    <div class="invest-icon">
-                        <i class="fa-solid fa-gift"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem;">Free Visitor Plan</h3>
-                    <div class="invest-price">Free <span>/ Lifetime</span></div>
-                    <div class="invest-return">Up to 20 pts / day</div>
-                    <ul class="invest-features">
-                        <li><i class="fa-solid fa-check"></i> Stay active for 10 mins</li>
-                        <li><i class="fa-solid fa-check"></i> Share website (Screenshot)</li>
-                        <li><i class="fa-solid fa-check"></i> Converts: 100 pts = $1</li>
-                        <li><i class="fa-solid fa-check"></i> Min. Withdrawal: $5</li>
-                    </ul>
-                    <div style="display: flex; gap: 0.5rem; margin-top: auto;">
-                        <button class="btn btn-primary btn-invest" style="flex: 1;"
-                            onclick="registerForPlan('Free Visitor')">Register / Sign Up</button>
-                    </div>
-                </div>
-
-                <!-- Plan 2: Task Promoter -->
-                <div class="invest-card"
-                    style="border-color: var(--primary-color); transform: scale(1.05); box-shadow: var(--shadow-lg);">
-                    <div
-                        style="position: absolute; top: 20px; left: -30px; background: var(--primary-color); color: white; padding: 5px 40px; transform: rotate(-45deg); font-size: 0.75rem; font-weight: 700; z-index: 3;">
-                        POPULAR</div>
-                    <div class="invest-icon" style="background: var(--primary-color); color: white;">
-                        <i class="fa-solid fa-list-check"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem;">Task Promoter Plan</h3>
-                    <div class="invest-price">$5 - $10 <span>/ Registration</span></div>
-                    <div class="invest-return">25-30 pts / task</div>
-                    <ul class="invest-features">
-                        <li><i class="fa-solid fa-check"></i> 1 Daily Admin Task</li>
-                        <li><i class="fa-solid fa-check"></i> Require Screenshot Proof</li>
-                        <li><i class="fa-solid fa-check"></i> Converts: 100 pts = $1</li>
-                        <li><i class="fa-solid fa-check"></i> Min. Withdrawal: $5</li>
-                    </ul>
-                    <div style="display: flex; gap: 0.5rem; margin-top: auto;">
-                        <button class="btn btn-primary btn-invest" style="flex: 1;"
-                            onclick="registerForPlan('Task Promoter')">Register / Sign Up</button>
-                    </div>
-                </div>
-
-                <!-- Plan 3: Business Promotion -->
-                <div class="invest-card">
-                    <div class="invest-icon">
-                        <i class="fa-solid fa-bullhorn"></i>
-                    </div>
-                    <h3 style="margin-bottom: 1rem;">Business Promotion</h3>
-                    <div class="invest-price">$30 - $50 <span>/ Plan</span></div>
-                    <div class="invest-return">50 pts / day</div>
-                    <ul class="invest-features">
-                        <li><i class="fa-solid fa-check"></i> 5 Daily Tasks</li>
-                        <li><i class="fa-solid fa-check"></i> Like, Share, Visit & Proof</li>
-                        <li><i class="fa-solid fa-check"></i> Converts: 200 pts = $1</li>
-                        <li><i class="fa-solid fa-check"></i> Premium Support</li>
-                    </ul>
-                    <div style="display: flex; gap: 0.5rem; margin-top: auto;">
-                        <button class="btn btn-primary btn-invest" style="flex: 1;"
-                            onclick="registerForPlan('Business Promotion')">Register / Sign Up</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Latest News Section -->
-        <section class="section reveal" style="background-color: #f8fafc;">
-            <div class="container">
-                <div class="section-header">
-                    <div>
-                        <h2 class="section-title">Latest Platform News</h2>
-                        <p class="section-subtitle">Stay updated with WorkBridge announcements and career tips</p>
-                    </div>
-                    <a href="news.html" class="btn-view-all">View All News <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-
-                <div class="news-grid" id="news-home-grid">
-                    <!-- News items loaded dynamically via js/news-system.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- WorkBridge Foundation (Donation Section) -->
-        <section class="donation-section reveal">
-            <div class="container">
-                <div class="section-header" style="text-align: center; margin-bottom: 3rem;">
-                    <h2 class="section-title" style="color: #991b1b;"><i class="fa-solid fa-heart heart-pulse"></i>
-                        WorkBridge Foundation</h2>
-                    <p class="section-subtitle">Aapki thori si madad, kisi ki zindagi badal sakti hai. (Your small
-                        support
-                        can change a life.)</p>
-                </div>
-
-                <div class="charity-grid">
-                    <!-- Case 1 -->
-                    <article class="charity-card">
-                        <img src="./images/charity-food.png" alt="Support Worker Family" class="charity-image">
-                        <div class="charity-body">
-                            <h3 class="charity-title">Support a Daily Worker's Family</h3>
-                            <p class="charity-desc">Help provide monthly rations and basic necessities to the families
-                                of
-                                our most hard-working daily wagers.</p>
-                            <div class="progress-container">
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 65%;"></div>
-                                </div>
-                                <div class="progress-stats">
-                                    <span>Raised: Rs 65,000</span>
-                                    <span>Goal: Rs 100,000</span>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
-                                <a href="donations.html?cause=Support%20a%20Daily%20Worker's%20Family"
-                                    class="btn-donate" style="flex: 1; margin-top: 0;">Donate Now</a>
-                                <button class="btn-share"
-                                    style="background: white; color: #ef4444; border-color: #fecaca;"
-                                    onclick="shareContent('Charity: Support a Daily Worker\'s Family', 'Help WorkBridge Foundation support worker families.', window.location.origin + '/donations.html')"
-                                    title="Share Cause">
-                                    <i class="fa-solid fa-share-nodes"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Case 2 -->
-                    <article class="charity-card">
-                        <img src="./images/charity-kids.png" alt="Education for Kids" class="charity-image">
-                        <div class="charity-body">
-                            <h3 class="charity-title">Education for Workers' Children</h3>
-                            <p class="charity-desc">Support the schooling, books, and uniforms of children whose parents
-                                work tirelessly to build our city.</p>
-                            <div class="progress-container">
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 40%;"></div>
-                                </div>
-                                <div class="progress-stats">
-                                    <span>Raised: Rs 40,000</span>
-                                    <span>Goal: Rs 100,000</span>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
-                                <a href="donations.html?cause=Education%20for%20Workers'%20Children" class="btn-donate"
-                                    style="flex: 1; margin-top: 0;">Support Education</a>
-                                <button class="btn-share"
-                                    style="background: white; color: #ef4444; border-color: #fecaca;"
-                                    onclick="shareContent('Charity: Education for Workers\' Children', 'Help WorkBridge Foundation support education.', window.location.origin + '/donations.html')"
-                                    title="Share Cause">
-                                    <i class="fa-solid fa-share-nodes"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Case 3 -->
-                    <article class="charity-card">
-                        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&q=80&w=600"
-                            alt="Medical Emergency Fund" class="charity-image">
-                        <div class="charity-body">
-                            <h3 class="charity-title">Worker's Medical Emergency Fund</h3>
-                            <p class="charity-desc">A fund dedicated to providing immediate financial help for accidents
-                                or
-                                sudden illnesses of verified workers.</p>
-                            <div class="progress-container">
-                                <div class="progress-bar">
-                                    <div class="progress-fill" style="width: 85%;"></div>
-                                </div>
-                                <div class="progress-stats">
-                                    <span>Raised: Rs 85,000</span>
-                                    <span>Goal: Rs 100,000</span>
-                                </div>
-                            </div>
-                            <div style="display: flex; gap: 0.8rem; margin-top: 1.5rem;">
-                                <a href="donations.html?cause=Worker's%20Medical%20Emergency%20Fund" class="btn-donate"
-                                    style="flex: 1; margin-top: 0;">Contribute Fund</a>
-                                <button class="btn-share"
-                                    style="background: white; color: #ef4444; border-color: #fecaca;"
-                                    onclick="shareContent('Charity: Worker\'s Medical Emergency Fund', 'Help WorkBridge Foundation support worker emergencies.', window.location.origin + '/donations.html')"
-                                    title="Share Cause">
-                                    <i class="fa-solid fa-share-nodes"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div style="text-align: center; margin-top: 3rem;">
-                    <a href="donations.html"
-                        style="color: #ef4444; font-weight: 700; text-decoration: none; border-bottom: 2px solid #ef4444; padding-bottom: 5px;">View
-                        All Charity Cases <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="container">
-                <div class="footer-grid">
-                    <div class="footer-col">
-                        <h4 class="logo" style="color: white; margin-bottom: 1rem;">
-                            <i class="fa-solid fa-bridge-water"></i> Work<span>Bridge</span>
-                        </h4>
-                        <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6;">Connecting talent with
-                            opportunity on a global scale. Discover reliable jobs and world-class services at your
-                            fingertips.</p>
-
-                        <div class="footer-social"
-                            style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="#" class="social-fb" id="social-fb" target="_blank" title="Facebook"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #1877f2; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-                            <a href="#" class="social-ig" id="social-ig" target="_blank" title="Instagram"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #e4405f; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-                            <a href="#" class="social-tw" id="social-tw" target="_blank" title="Twitter (X)"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #000000; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-x-twitter"></i>
-                            </a>
-                            <a href="#" class="social-li" id="social-li" target="_blank" title="LinkedIn"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #0a66c2; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-                            <a href="#" class="social-tk" id="social-tk" target="_blank" title="TikTok"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #000000; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-tiktok"></i>
-                            </a>
-                            <a href="#" class="social-yt" id="social-yt" target="_blank" title="YouTube"
-                                style="width: 36px; height: 36px; border-radius: 50%; background: #ff0000; color: white; display: none; align-items: center; justify-content: center; text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fa-brands fa-youtube"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="footer-col">
-                        <h4>For Workers</h4>
-                        <ul>
-                            <li><a href="jobs.html">Find Jobs</a></li>
-                            <li><a href="javascript:void(0)" onclick="openLoginModal()">Create Profile</a></li>
-                            <li><a href="news.html">Success Stories</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>For Employers</h4>
-                        <ul>
-                            <li><a href="post-job.html">Post a Job</a></li>
-                            <li><a href="profiles.html">Browse Freelancers</a></li>
-                            <li><a href="./#earning-plans">Earning Plans</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Support</h4>
-                        <ul>
-                            <li><a href="donations.html">Donations / Charity</a></li>
-                            <li><a href="javascript:void(0)" class="btn-whatsapp">Help Center / Chat</a></li>
-                            <li><a href="terms.html">Terms of Service</a></li>
-                            <li><a href="privacy.html">Privacy Policy</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    &copy; 2026 WorkBridge. All rights reserved.
-                </div>
-            </div>
-        </footer>
-
-
-
-        <!-- Auth Modal (Login/Signup) -->
-        <div id="login-modal" class="modal-overlay">
-            <div class="modal-content">
-                <button onclick="closeLoginModal()"
-                    style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer; transition: color 0.3s;"
-                    onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='#94a3b8'">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-
-                <div style="text-align: center; margin-bottom: 1.5rem;">
-                    <div
-                        style="width: 65px; height: 65px; background: rgba(37, 99, 235, 0.1); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.8rem;">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <h2 id="auth-modal-title"
-                        style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-primary);">
-                        Join WorkBridge</h2>
-                    <p id="auth-modal-subtitle" style="color: var(--text-secondary);">Sign in to your account or create
-                        a new one.</p>
-                </div>
-
-                <!-- Tabs -->
-                <div style="display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
-                    <button id="tab-login-btn" onclick="switchAuthTab('login')"
-                        style="flex: 1; padding: 0.75rem; background: none; border: none; border-bottom: 2px solid transparent; font-weight: 600; font-size: 1rem; cursor: pointer; color: var(--text-secondary);">Sign
-                        In</button>
-                    <button id="tab-signup-btn" onclick="switchAuthTab('signup')"
-                        style="flex: 1; padding: 0.75rem; background: none; border: none; border-bottom: 2px solid var(--primary-color); font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--primary-color);">Register</button>
-                </div>
-
-                <!-- Login Form -->
-                <form id="login-form-element" style="display: none;">
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label
-                            style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Email
-                            Address</label>
-                        <div style="position: relative;">
-                            <i class="fa-solid fa-envelope"
-                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                            <input type="email" id="login-email" required placeholder="user@workbridge.com"
-                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
-                        </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                <div class="hero-visual">
+                    <div class="visual-card">
                         <div
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                            <label style="font-weight: 600; color: var(--text-primary);">Password</label>
-                            <a href="javascript:void(0)"
-                                style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none;">Forgot?</a>
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h4 style="font-size: 1.25rem; font-weight: 700;">Live Market Board</h4>
+                            <span class="badge badge-remote"
+                                style="background: rgba(37, 99, 235, 0.2); color: #60a5fa;">Active</span>
                         </div>
-                        <div style="position: relative;">
-                            <i class="fa-solid fa-key"
-                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                            <input type="password" id="login-password" required placeholder="••••••••"
-                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary"
-                        style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem; cursor: pointer;">
-                        Sign In Now <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                    </button>
-                    <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
-                        Don't have an account? <a href="javascript:void(0)" onclick="switchAuthTab('signup')"
-                            style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Register
-                            Here</a>
-                    </div>
-                </form>
 
-                <!-- Signup Form -->
-                <form id="signup-form-element" style="display: block;">
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label
-                            style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Full
-                            Name</label>
-                        <div style="position: relative;">
-                            <i class="fa-solid fa-user"
-                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                            <input type="text" id="signup-name" required placeholder="John Doe"
-                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div
+                                style="padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid var(--glass-border);">
+                                <div style="display: flex; gap: 15px; align-items: center;">
+                                    <div
+                                        style="width: 40px; height: 40px; border-radius: 10px; background: #2563eb; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.95rem;">UI/UX Designer Required</div>
+                                        <div style="font-size: 0.8rem; color: #94a3b8;">$350 • Fixed Price</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                style="padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid var(--glass-border);">
+                                <div style="display: flex; gap: 15px; align-items: center;">
+                                    <div
+                                        style="width: 40px; height: 40px; border-radius: 10px; background: #10b981; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-pen-nib"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.95rem;">Arabic Content Writer</div>
+                                        <div style="font-size: 0.8rem; color: #94a3b8;">$15/hr • Hourly</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                style="padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid var(--glass-border);">
+                                <div style="display: flex; gap: 15px; align-items: center;">
+                                    <div
+                                        style="width: 40px; height: 40px; border-radius: 10px; background: #f59e0b; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 700; font-size: 0.95rem;">App Marketing Expert</div>
+                                        <div style="font-size: 0.8rem; color: #94a3b8;">$500 • Milestone Plan</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%); border-radius: 16px; border: 1px border var(--primary-color);">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 700; font-size: 0.9rem;">Earning Progress</span>
+                                <span style="color: #60a5fa; font-weight: 800;">$145.20</span>
+                            </div>
+                            <div
+                                style="width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; position:relative;">
+                                <div
+                                    style="width: 75%; height: 100%; background: #2563eb; border-radius: 3px; box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group" style="margin-bottom: 1.25rem;">
-                        <label
-                            style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Email
-                            Address</label>
-                        <div style="position: relative;">
-                            <i class="fa-solid fa-envelope"
-                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                            <input type="email" id="signup-email" required placeholder="user@example.com"
-                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
-                        </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 1.5rem;">
-                        <label
-                            style="font-weight: 600; color: var(--text-primary); display:block; margin-bottom:0.5rem;">Password</label>
-                        <div style="position: relative;">
-                            <i class="fa-solid fa-key"
-                                style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                            <input type="password" id="signup-password" required placeholder="••••••••"
-                                style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-primary"
-                        style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem; cursor: pointer;">
-                        Create Account <i class="fa-solid fa-user-plus"></i>
-                    </button>
-                    <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
-                        Already have an account? <a href="javascript:void(0)" onclick="switchAuthTab('login')"
-                            style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Sign In</a>
-                    </div>
-                </form>
+                </div>
             </div>
         </div>
+    </header>
 
-        <!-- Floating WhatsApp Support Button -->
-        <a href="#" class="floating-support btn-whatsapp" id="floating-support-btn">
-            <div class="support-label">Need Help? Chat with Us</div>
-            <div class="support-btn">
-                <i class="fa-brands fa-whatsapp"></i>
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">12k+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">850</div>
+                    <div class="stat-label">Jobs Posted</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$50k</div>
+                    <div class="stat-label">Total Earnings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
             </div>
-        </a>
+        </div>
+    </section>
 
-        <script src="./js/news-data.js"></script>
-        <script src="./js/news-system.js"></script>
-        <script src="./js/settings-sync.js"></script>
-        <script src="./js/events.js"></script>
-        <script src="./js/app.js"></script>
-        <script src="./js/auth.js"></script>
-        <script>
-            function openPremiumModal(plan, price) {
-                const modal = document.getElementById('premiumModal');
-                const planSpan = document.getElementById('premium-plan-name');
-                const priceInput = document.getElementById('premium-plan-price');
+    <!-- Pathways Section -->
+    <section id="pathways" class="pathways-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 5rem;">
+                <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">Choose Your Path</h2>
+                <p style="font-size: 1.25rem; color: #64748b; max-width: 600px; margin: 0 auto;">Join as a freelancer to
+                    start earning or as a client to hire professional help.</p>
+            </div>
 
-                if (planSpan) planSpan.textContent = plan;
-                if (priceInput) priceInput.value = price;
-                if (modal) {
-                    modal.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
-                }
+            <div class="pathway-grid">
+                <!-- For Freelancers -->
+                <div class="pathway-card freelancer">
+                    <div class="pathway-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3 class="pathway-title">I want to Earn</h3>
+                    <ul class="pathway-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Browse global job listings</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Join earning & promotion plans</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Daily withdrawals via EasyPaisa</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Flexible remote working</li>
+                    </ul>
+                    <button onclick="openLoginModal(); switchAuthTab('signup')" class="btn-premium"
+                        style="background: white; color: #2563eb; width: 100%; justify-content: center; font-size: 1.1rem; padding: 1.25rem;">
+                        Become a Freelancer
+                    </button>
+                    <div style="margin-top: 2rem; display: flex; align-items: center; gap: 10px; opacity: 0.8;">
+                        <i class="fa-solid fa-bolt" style="color: #fcd34d;"></i>
+                        <span>Start earning in less than 5 minutes</span>
+                    </div>
+                </div>
+
+                <!-- For Clients -->
+                <div class="pathway-card client">
+                    <div class="pathway-icon">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <h3 class="pathway-title">I want to Hire</h3>
+                    <ul class="pathway-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Find top-rated professionals</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Post jobs & review portfolios</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Secure payment handling</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Direct WhatsApp communication</li>
+                    </ul>
+                    <button onclick="openLoginModal(); switchAuthTab('signup')" class="btn-premium btn-glaze"
+                        style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 1.25rem;">
+                        Hire Professionals
+                    </button>
+                    <div style="margin-top: 2rem; display: flex; align-items: center; gap: 10px; opacity: 0.6;">
+                        <i class="fa-solid fa-shield-halved" style="color: #60a5fa;"></i>
+                        <span>Verified talent and secure hiring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section
+        style="padding: 100px 0; background: linear-gradient(to right, #1e293b, #0f172a); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 2rem;">Ready to Bridge Your Future?</h2>
+            <p style="font-size: 1.25rem; color: #94a3b8; max-width: 700px; margin: 0 auto 3rem;">Join thousands of
+                users who are already transforming their lives with WorkBridge. No complex forms, just results.</p>
+            <button onclick="openLoginModal(); switchAuthTab('signup')" class="btn-premium btn-glaze"
+                style="padding: 1.5rem 4rem; font-size: 1.25rem;">
+                Join Now for Free <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <footer
+        style="background: #020617; padding: 60px 0 20px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+                <a href="index.html" class="logo" style="font-size: 1.5rem;">
+                    <i class="fa-solid fa-bridge-water"></i>
+                    Work<span>Bridge</span>
+                </a>
+                <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                    <a href="terms.html" style="color: inherit; text-decoration: none;">Terms</a>
+                    <a href="privacy.html" style="color: inherit; text-decoration: none;">Privacy</a>
+                    <a href="donations.html" style="color: inherit; text-decoration: none;">Donations</a>
+                    <a href="https://wa.me/923012233445"
+                        style="color: #25d366; text-decoration: none; font-weight: 700;"><i
+                            class="fa-brands fa-whatsapp"></i> Support</a>
+                </div>
+            </div>
+            <div
+                style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; font-size: 0.85rem;">
+                &copy; 2026 WorkBridge. Build with passion for a better future.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal (Logic from original index.html) -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button onclick="closeLoginModal()"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; background: none; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer; transition: color 0.3s;"
+                onmouseover="this.style.color='var(--text-primary)'" onmouseout="this.style.color='#94a3b8'">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div
+                    style="width: 65px; height: 65px; background: rgba(37, 99, 235, 0.1); color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.8rem;">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h2 id="auth-modal-title"
+                    style="font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-primary);">
+                    Join WorkBridge</h2>
+                <p id="auth-modal-subtitle" style="color: var(--text-secondary);">Sign in to your account or create
+                    a new one.</p>
+            </div>
+
+            <!-- Google Social Login -->
+            <div id="google-auth-container" style="margin-bottom: 1.5rem;">
+                <div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                    data-context="signin" data-ux_mode="popup" data-callback="handleCredentialResponse"
+                    data-auto_prompt="true">
+                </div>
+                <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline"
+                    data-text="continue_with" data-size="large" data-logo_alignment="left" data-width="400">
+                </div>
+            </div>
+
+            <div
+                style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 0.85rem;">
+                <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+                <span>OR</span>
+                <div style="flex: 1; height: 1px; background: var(--border-color);"></div>
+            </div>
+
+            <!-- Tabs -->
+            <div style="display: flex; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                <button id="tab-login-btn" onclick="switchAuthTab('login')"
+                    style="flex: 1; padding: 0.75rem; background: none; border: none; border-bottom: 2px solid transparent; font-weight: 600; font-size: 1rem; cursor: pointer; color: var(--text-secondary);">Sign
+                    In</button>
+                <button id="tab-signup-btn" onclick="switchAuthTab('signup')"
+                    style="flex: 1; padding: 0.75rem; background: none; border: none; border-bottom: 2px solid var(--primary-color); font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--primary-color);">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form-element" style="display: none;">
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Email
+                        Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="email" id="login-email" required placeholder="user@workbridge.com"
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label style="font-weight: 600; color: var(--text-primary);">Password</label>
+                        <a href="javascript:void(0)"
+                            style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none;">Forgot?</a>
+                    </div>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-key"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="password" id="login-password" required placeholder="••••••••"
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem; cursor: pointer;">
+                    Sign In Now <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+                <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                    Don't have an account? <a href="javascript:void(0)" onclick="switchAuthTab('signup')"
+                        style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Register
+                        Here</a>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form-element" style="display: block;">
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Full
+                        Name</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-user"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="text" id="signup-name" required placeholder="John Doe"
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-primary);">Email
+                        Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="email" id="signup-email" required placeholder="user@example.com"
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label
+                        style="font-weight: 600; color: var(--text-primary); display:block; margin-bottom:0.5rem;">Password</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-key"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="password" id="signup-password" required placeholder="••••••••"
+                            style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.8rem; border: 1px solid var(--border-color); border-radius: 12px; font-family: inherit; font-size: 1rem; background: var(--bg-color); color: var(--text-primary);">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem; cursor: pointer;">
+                    Create Account <i class="fa-solid fa-user-plus"></i>
+                </button>
+                <div style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                    Already have an account? <a href="javascript:void(0)" onclick="switchAuthTab('login')"
+                        style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/theme.js"></script>
+    <script src="./js/auth.js"></script>
+    <script>
+        // Rotating text logic
+        const dynamicText = document.getElementById('dynamic-text');
+        const phrases = ["success", "future", "career", "growth", "vision"];
+        let phraseIndex = 0;
+        let charIndex = phrases[0].length;
+        let isDeleting = false;
+        let typeSpeed = 150;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+
+            if (isDeleting) {
+                dynamicText.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 100;
+            } else {
+                dynamicText.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 150;
             }
 
-            function closePremiumModal() {
-                document.getElementById('premiumModal').style.display = 'none';
-                document.body.style.overflow = 'auto';
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; // Pause at end
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
             }
 
-            document.getElementById('premiumForm').addEventListener('submit', function (e) {
-                e.preventDefault();
+            setTimeout(type, typeSpeed);
+        }
 
-                const plan = document.getElementById('premium-plan-name').textContent;
-                const price = document.getElementById('premium-plan-price').value;
-                const userName = document.getElementById('premium-user-name').value;
-                const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        // Start animation
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
 
-                // Save to pending investments
-                const pendingInvestments = JSON.parse(localStorage.getItem('workbridge_pending_investments') || '[]');
-                pendingInvestments.push({
-                    date: date,
-                    userName: userName,
-                    plan: plan,
-                    amount: price,
-                    cycle: '6 Months',
-                    status: 'Pending Proof'
-                });
-                localStorage.setItem('workbridge_pending_investments', JSON.stringify(pendingInvestments));
-
-                // Get WhatsApp number from settings
-                const settings = JSON.parse(localStorage.getItem('workbridge_settings') || '{}');
-                const whatsapp = settings.whatsapp || '923012233445';
-
-                const message = `Hello! I want to join the *${plan}* Plan ($${price}).\n\n*Details:*\n- Name/ID: ${userName}\n- Platform: WorkBridge\n\nI have made the payment. Please verify and upgrade my account.`;
-
-                const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-                window.open(waUrl, '_blank');
-
-                alert('Redirecting to WhatsApp to send payment proof... 🚀');
-                closePremiumModal();
-            });
-
-            function switchInvPayment(type, event) {
-                const boxes = ['inv-easypaisa-details', 'inv-bank-details', 'inv-paypal-details', 'inv-crypto-details'];
-                boxes.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.display = 'none';
-                });
-
-                const opts = document.querySelectorAll('#premiumModal .payment-option');
-                opts.forEach(opt => opt.classList.remove('active'));
-
-                // Show selected
-                const targetBox = document.getElementById('inv-' + type + '-details');
-                if (targetBox) targetBox.style.display = 'block';
-                if (event) event.currentTarget.classList.add('active');
+        // Scroll Effect for Nav
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
             }
-
-            function copyText(text) {
-                navigator.clipboard.writeText(text);
-                alert('Copied: ' + text);
-            }
-
-            // Close modal when clicking on the overlay background
-            const premiumModal = document.getElementById('premiumModal');
-            if (premiumModal) {
-                premiumModal.addEventListener('click', (e) => {
-                    if (e.target === premiumModal) closePremiumModal();
-                });
-            }
-        </script>
+        });
+    </script>
 </body>
 
 </html>
